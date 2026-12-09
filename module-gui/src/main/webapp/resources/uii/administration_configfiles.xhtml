@@ -8,27 +8,14 @@
     xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
     xmlns:p="http://primefaces.org/ui"
     xmlns:jsf="http://xmlns.jcp.org/jsf"
-    xmlns:util="http://goobi.io/util">
+    xmlns:util="http://goobi.io/util"
+    xmlns:editor="http://goobi.io/editor">
 
     <composite:interface>
     </composite:interface>
 
     <composite:implementation>
-        <link rel="stylesheet" href="css/github.css"></link>
         <link rel="stylesheet" href="css/showconfigfiles.css"></link>
-        <script src="js/highlight.pack.js"></script>
-        <script>
-        	function onAjaxConfigLoad(evt) {
-        	    if(evt.status == "success") {
-        	    	document.querySelectorAll('pre code').forEach((block) => {
-        	        	hljs.highlightBlock(block);
-        	      	});
-        	    }
-        	}
-        	$(document).ready(function() {
-        	    onAjaxConfigLoad({status: "success"});
-        	});
-        </script>
 
         <h:panelGroup rendered="#{!LoginForm.hasRole('administration_showconfigfiles')}">
 			<div class="color-box bg-hot text-white d-flex flex-row p-3">
@@ -70,7 +57,7 @@
 											jsf:action="#{AdministrationForm.administrationPlugin.loadConfig(configFile)}"
 											jsf:id="selectConfig">
 											<util:icon icon="pencil" />
-											<f:ajax render="@form" onevent="onAjaxConfigLoad" />
+											<f:ajax render="@form" />
 										</button>
 									</td>
 								</tr>
@@ -83,7 +70,14 @@
 						boxType="#{AdministrationForm.administrationPlugin.currentConfig != null ? 'primary' : 'blank'}"
 						icon="file"
 						title="#{AdministrationForm.administrationPlugin.currentConfig != null ? AdministrationForm.administrationPlugin.currentConfig : msgs.noFileSelected}">
-						<pre class="border hljs"><code class="p-0 #{AdministrationForm.administrationPlugin.configClass}">#{AdministrationForm.administrationPlugin.currentConfigContent}</code></pre>
+						<editor:code>
+							<h:inputTextarea
+								id="configContent"
+								value="#{AdministrationForm.administrationPlugin.currentConfigContent}"
+								pt:data-codemirror-target="true"
+								pt:data-codemirror-readonly="true"
+								pt:data-codemirror-language="#{AdministrationForm.administrationPlugin.configClass}" />
+						</editor:code>
 					</intranda:box>
 				</div>
 			</h:panelGroup>

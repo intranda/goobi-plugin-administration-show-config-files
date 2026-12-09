@@ -98,7 +98,9 @@ public class ShowConfigFilesPlugin implements IAdministrationPlugin {
         }
         int lastIdx = file.lastIndexOf('.');
         if (lastIdx >= 0) {
-            this.configClass = file.substring(lastIdx + 1);
+            // the CodeMirror language is derived from the file extension
+            String extension = file.substring(lastIdx + 1).toLowerCase();
+            this.configClass = "yml".equals(extension) ? "yaml" : extension;
         } else {
             this.configClass = "";
         }
