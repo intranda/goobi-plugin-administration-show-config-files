@@ -19,12 +19,12 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.goobi.production.enums.PluginType;
 import org.goobi.production.plugin.interfaces.IAdministrationPlugin;
 
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.S3FileUtils;
 import de.sub.goobi.helper.StorageProvider;
 import lombok.Getter;
@@ -57,7 +57,7 @@ public class ShowConfigFilesPlugin implements IAdministrationPlugin {
 
     public ShowConfigFilesPlugin() {
         xmlConf = ConfigPlugins.getPluginConfig(TITLE);
-        xmlConf.setExpressionEngine(new XPathExpressionEngine());
+        xmlConf.setExpressionEngine(new SafeXPathExpressionEngine());
     }
 
     @Override
